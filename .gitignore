@@ -1,0 +1,14 @@
+# Lingkungan virtual Python
+.venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Data mentah: diunduh sendiri, tidak ikut di-upload
+data/*
+!data/.gitkeep
+
+# Rahasia dan pengaturan lokal
+.env
+.streamlit/secrets.toml
