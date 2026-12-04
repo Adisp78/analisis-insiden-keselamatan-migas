@@ -52,6 +52,42 @@ def main():
                         kosong = df[kolom].isna().mean() * 100
                         print(f"     {kolom}  (kosong {kosong:.0f}%)")
 
+                cek_kualitas(df)
+
+
+def cek_kualitas(df):
+    """Periksa periode, duplikat, dan kewajaran nilai."""
+    perlu = {"REPORT_NUMBER", "OPERATOR_ID", "LOCAL_DATETIME", "IYEAR",
+             "LOCATION_LATITUDE", "LOCATION_LONGITUDE", "CAUSE", "NARRATIVE"}
+    if not perlu <= set(df.columns):
+        print(f"\n   Cek kualitas dilewati, kolom tidak ada: {perlu - set(df.columns)}")
+        return
+
+    tanggal = pd.to_datetime(df["LOCAL_DATETIME"], errors="coerce", format="mixed")
+    print("\n   PERIODE")
+    print(f"     Kejadian: {tanggal.min():%Y-%m-%d} s.d. {tanggal.max():%Y-%m-%d}")
+    print(f"     Tanggal gagal dibaca: {tanggal.isna().sum()}")
+    print(f"     IYEAR beda dengan tahun kejadian: {(tanggal.dt.year != df['IYEAR']).sum()}")
+    print(df["IYEAR"].value_counts().sort_index().to_string())
+
+    kunci = ["OPERATOR_ID", "LOCAL_DATETIME", "LOCATION_LATITUDE", "LOCATION_LONGITUDE"]
+    print("\n   DUPLIKAT")
+    print(f"     Baris identik: {df.duplicated().sum()}")
+    print(f"     REPORT_NUMBER ganda: {df['REPORT_NUMBER'].duplicated().sum()}")
+    print(f"     Baris dengan operator, waktu, dan lokasi sama: "
+          f"{df.duplicated(kunci, keep=False).sum()}")
+
+    lat, lon = df["LOCATION_LATITUDE"], df["LOCATION_LONGITUDE"]
+    print("\n   KEWAJARAN NILAI")
+    print(f"     Latitude: {lat.min():.2f} s.d. {lat.max():.2f}")
+    print(f"     Longitude: {lon.min():.2f} s.d. {lon.max():.2f}")
+    print(f"     Narasi kosong: {df['NARRATIVE'].isna().sum()}")
+    for kolom in ("FATAL", "INJURE"):
+        if kolom in df.columns:
+            print(f"     {kolom}: total {df[kolom].sum():.0f}, "
+                  f"pada {(df[kolom] > 0).sum()} laporan")
+    print(df["CAUSE"].value_counts(dropna=False).to_string())
+
 
 if __name__ == "__main__":
     main()

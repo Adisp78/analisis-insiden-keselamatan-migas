@@ -12,3 +12,6 @@ data/*
 # Rahasia dan pengaturan lokal
 .env
 .streamlit/secrets.toml
+
+# Model hasil latih (dibuat ulang oleh 04_model_teks.py)
+models/
