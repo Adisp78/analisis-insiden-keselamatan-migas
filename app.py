@@ -14,7 +14,7 @@ import streamlit as st
 from folium.plugins import FastMarkerCluster
 from streamlit_folium import st_folium
 
-FILE_DATA = Path(__file__).parent / "data" / "insiden_bersih.csv"
+FILE_DATA = Path(__file__).parent / "data" / "insiden_bersih.csv.gz"
 WARNA = "#257de0"        # satu warna untuk semua grafik satu seri
 WARNA_SAMAR = "#a9cbf2"  # tahun yang belum penuh
 

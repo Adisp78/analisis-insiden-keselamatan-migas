@@ -3,7 +3,7 @@
 Jalankan:
     python 02_bersihkan_data.py
 
-Hasil: data/insiden_bersih.csv. Data mentah tidak diubah.
+Hasil: data/insiden_bersih.csv.gz. Data mentah tidak diubah.
 """
 import io
 import zipfile
@@ -14,7 +14,7 @@ import pandas as pd
 FOLDER_DATA = Path(__file__).parent / "data"
 FILE_ZIP = FOLDER_DATA / "accident_hazardous_liquid_jan2010_present.zip"
 FILE_TXT = "accident_hazardous_liquid_jan2010_present.txt"
-FILE_HASIL = FOLDER_DATA / "insiden_bersih.csv"
+FILE_HASIL = FOLDER_DATA / "insiden_bersih.csv.gz"  # dikompres, ikut di-commit untuk deploy
 
 # Kolom yang dipakai: nama asli PHMSA -> nama baru.
 KOLOM = {

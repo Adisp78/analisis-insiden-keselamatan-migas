@@ -44,6 +44,31 @@ TF-IDF + Logistic Regression (`04_model_teks.py`), dilatih pada laporan
 - Kegunaan: memeriksa ulang label penyebab atau memberi saran kategori untuk
   laporan baru, bukan menggantikan investigasi.
 
+## Model prediksi insiden signifikan
+
+`05_model_keparahan.py` menebak apakah insiden akan menjadi signifikan
+(ada korban, api/ledakan, tumpahan besar, atau biaya >= US$150.000) hanya dari
+informasi yang diketahui saat insiden ditemukan: komoditas, area, komponen,
+umur pipa, rasio tekanan, dan penyebab. Kolom dampak dan narasi sengaja tidak
+dipakai supaya tidak terjadi kebocoran data. Latih 2010-2021, uji 2022-2026.
+
+| Model | ROC AUC | PR AUC |
+|---|---|---|
+| Tebakan dasar | 0,50 | 0,40 |
+| Logistic Regression | 0,73 | 0,67 |
+| Gradient Boosting | 0,74 | 0,65 |
+
+- Model yang lebih rumit tidak lebih baik, jadi Logistic Regression yang
+  sederhana sudah cukup.
+- Faktor paling berpengaruh: jenis komoditas dan area kejadian (di atas tanah,
+  bawah tanah, atau tangki).
+- Insiden di jalur pipa darat 55% signifikan, sedangkan di stasiun pompa dan
+  terminal hanya 22-25%.
+- Daya prediksinya sedang. Cocok untuk membantu memprioritaskan respons, bukan
+  untuk keputusan otomatis.
+- Penyebab dipakai sebagai fitur, padahal pada laporan awal penyebab bisa
+  belum pasti. Ini perlu diingat bila model dipakai sungguhan.
+
 ## Batasan
 
 - Jumlah insiden belum dibagi panjang pipa atau volume yang dialirkan, jadi

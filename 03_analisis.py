@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-FILE_DATA = Path(__file__).parent / "data" / "insiden_bersih.csv"
+FILE_DATA = Path(__file__).parent / "data" / "insiden_bersih.csv.gz"
 
 
 def judul(teks):

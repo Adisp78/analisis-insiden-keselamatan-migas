@@ -19,7 +19,7 @@ from sklearn.metrics import classification_report, confusion_matrix, f1_score
 from sklearn.pipeline import make_pipeline
 
 FOLDER = Path(__file__).parent
-FILE_DATA = FOLDER / "data" / "insiden_bersih.csv"
+FILE_DATA = FOLDER / "data" / "insiden_bersih.csv.gz"
 FILE_MODEL = FOLDER / "models" / "model_penyebab.joblib"
 TAHUN_BATAS = 2022
 

@@ -8,6 +8,7 @@ __pycache__/
 # Data mentah: diunduh sendiri, tidak ikut di-upload
 data/*
 !data/.gitkeep
+!data/insiden_bersih.csv.gz
 
 # Rahasia dan pengaturan lokal
 .env
